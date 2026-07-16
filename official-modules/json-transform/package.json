@@ -1,0 +1,31 @@
+{
+  "name": "@aionis/manifest-module-json-transform",
+  "version": "0.1.0",
+  "description": "Official AionisManifest module for deterministic object key selection.",
+  "type": "module",
+  "main": "index.mjs",
+  "exports": {
+    ".": "./index.mjs"
+  },
+  "files": [
+    "index.mjs",
+    "README.md",
+    "CHANGELOG.md"
+  ],
+  "publishConfig": {
+    "access": "public"
+  },
+  "engines": {
+    "node": ">=18.0.0"
+  },
+  "keywords": [
+    "aionis-manifest",
+    "module",
+    "json"
+  ],
+  "author": "Aionis Core",
+  "license": "Apache-2.0",
+  "scripts": {
+    "pack:dry-run": "npm pack --dry-run --cache /tmp/aionis-npm-cache"
+  }
+}

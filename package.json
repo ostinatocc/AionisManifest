@@ -1,0 +1,74 @@
+{
+  "name": "@aionis/manifest",
+  "version": "0.1.1",
+  "description": "Portable executable manifest runtime for agent and workflow systems.",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/ostinatocc/AionisManifest.git"
+  },
+  "homepage": "https://github.com/ostinatocc/AionisManifest#readme",
+  "bugs": {
+    "url": "https://github.com/ostinatocc/AionisManifest/issues"
+  },
+  "type": "module",
+  "main": "dist/index.js",
+  "types": "dist/index.d.ts",
+  "bin": {
+    "compile-aionis-manifest": "dist/cli.js",
+    "run-aionis-manifest": "dist/run-cli.js",
+    "validate-aionis-manifest-registry": "dist/validate-registry-cli.js",
+    "validate-aionis-manifest-module": "dist/validate-module-cli.js",
+    "execute-aionis-manifest": "dist/execute-cli.js",
+    "build-aionis-manifest-runtime-handoff": "dist/runtime-handoff-cli.js",
+    "build-aionis-manifest-handoff-store-request": "dist/handoff-store-cli.js",
+    "publish-aionis-manifest-handoff": "dist/publish-cli.js",
+    "recover-aionis-manifest-handoff": "dist/recover-cli.js",
+    "resume-aionis-manifest-runtime": "dist/resume-cli.js"
+  },
+  "exports": {
+    ".": {
+      "types": "./dist/index.d.ts",
+      "import": "./dist/index.js"
+    }
+  },
+  "files": [
+    "dist",
+    "fixtures/*.json",
+    "fixtures/*.md",
+    "official-modules",
+    "README.md",
+    "CHANGELOG.md"
+  ],
+  "publishConfig": {
+    "access": "public"
+  },
+  "engines": {
+    "node": ">=18.0.0"
+  },
+  "scripts": {
+    "build": "tsc -p tsconfig.build.json",
+    "clean": "rm -rf dist",
+    "test": "tsx --test test/*.test.ts",
+    "verify": "npm run -s build && npm run -s test",
+    "prepare": "npm run -s build",
+    "pack:dry-run": "npm pack --dry-run --cache /tmp/aionis-npm-cache"
+  },
+  "dependencies": {
+    "zod": "^3.23.8"
+  },
+  "devDependencies": {
+    "@types/node": "^22.10.2",
+    "tsx": "^4.22.4",
+    "typescript": "^5.6.3"
+  },
+  "keywords": [
+    "aionis",
+    "manifest",
+    "workflow",
+    "runtime",
+    "compiler",
+    "typescript"
+  ],
+  "author": "Aionis Core",
+  "license": "Apache-2.0"
+}
